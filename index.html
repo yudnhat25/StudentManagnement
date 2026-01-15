@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Quản Lý Sinh Viên UEH - Student Management System</title>
+    <meta name="description"
+        content="Hệ thống quản lý sinh viên hiện đại với JavaFX, MySQL và Apache POI - Dự án cuối kỳ UEH">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="logo-icon">🎓</span>
+                <span class="logo-text">UEH Student Manager</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link">Tổng Quan</a></li>
+                <li><a href="#features" class="nav-link">Tính Năng</a></li>
+                <li><a href="#tech" class="nav-link">Công Nghệ</a></li>
+                <li><a href="#demo" class="nav-link">Demo</a></li>
+                <li><a href="#team" class="nav-link">Nhóm</a></li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="overview">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-icon">💻</span>
+                    <span>JavaFX Desktop Application</span>
+                </div>
+                <h1 class="hero-title">
+                    Hệ Thống Quản Lý<br>
+                    <span class="gradient-text">Sinh Viên UEH</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Ứng dụng desktop hiện đại quản lý thông tin sinh viên<br>
+                    Xây dựng với JavaFX 17, MySQL và Apache POI
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">JavaFX</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">User Roles</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">Features</div>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <a href="#features" class="btn btn-primary">
+                        <span>Khám Phá Tính Năng</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                    <a href="#demo" class="btn btn-secondary">
+                        <span>Xem Demo</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Overview -->
+    <section class="section overview-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">📋 Giới Thiệu</span>
+                <h2 class="section-title">Tổng Quan Dự Án</h2>
+                <p class="section-subtitle">
+                    Hệ thống quản lý sinh viên toàn diện với giao diện thân thiện
+                </p>
+            </div>
+            <div class="overview-grid">
+                <div class="overview-card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Mục Tiêu</h3>
+                    <p>Xây dựng ứng dụng desktop quản lý thông tin sinh viên hiệu quả, hỗ trợ CRUD operations và phân
+                        quyền người dùng</p>
+                </div>
+                <div class="overview-card">
+                    <div class="card-icon">👥</div>
+                    <h3>Người Dùng</h3>
+                    <p>Hỗ trợ 2 vai trò: Admin (quản lý toàn bộ) và User (chỉ xem danh sách sinh viên)</p>
+                </div>
+                <div class="overview-card">
+                    <div class="card-icon">🗄️</div>
+                    <h3>Cơ Sở Dữ Liệu</h3>
+                    <p>MySQL database lưu trữ thông tin sinh viên với 13+ trường dữ liệu chi tiết</p>
+                </div>
+                <div class="overview-card">
+                    <div class="card-icon">📊</div>
+                    <h3>Xuất Báo Cáo</h3>
+                    <p>Tích hợp Apache POI để xuất dữ liệu ra file Excel, hỗ trợ email thông báo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features-section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">✨ Tính Năng</span>
+                <h2 class="section-title">Chức Năng Chính</h2>
+                <p class="section-subtitle">
+                    Đầy đủ các tính năng quản lý sinh viên hiện đại
+                </p>
+            </div>
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon">➕</div>
+                    <h3>Thêm Sinh Viên</h3>
+                    <p>Thêm sinh viên mới với đầy đủ thông tin: MSSV, họ tên, khoa, ngành học, email, SĐT, CCCD, GPA,
+                        ĐRL, nơi sinh, ngày sinh, dân tộc</p>
+                    <div class="feature-details">
+                        <span class="detail-tag">✓ Validation đầy đủ</span>
+                        <span class="detail-tag">✓ Auto-generate email</span>
+                        <span class="detail-tag">✓ Date picker</span>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon">✏️</div>
+                    <h3>Sửa Thông Tin</h3>
+                    <p>Cập nhật thông tin sinh viên đã có, MSSV và Email được khóa để đảm bảo tính nhất quán dữ liệu</p>
+                    <div class="feature-details">
+                        <span class="detail-tag">✓ Pre-fill data</span>
+                        <span class="detail-tag">✓ Lock primary key</span>
+                        <span class="detail-tag">✓ Real-time update</span>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon">🗑️</div>
+                    <h3>Xóa Sinh Viên</h3>
+                    <p>Xóa sinh viên khỏi hệ thống với xác nhận an toàn, tránh xóa nhầm dữ liệu quan trọng</p>
+                    <div class="feature-details">
+                        <span class="detail-tag">✓ Confirmation dialog</span>
+                        <span class="detail-tag">✓ Safe delete</span>
+                        <span class="detail-tag">✓ Auto refresh</span>
+                    </div>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Tìm Kiếm</h3>
+                    <p>Tìm kiếm sinh viên theo MSSV, tự động scroll và highlight kết quả trên TableView</p>
+                    <div class="feature-details">
+                        <span class="detail-tag">✓ Quick search</span>
+                        <span class="detail-tag">✓ Auto scroll</span>
+                        <span class="detail-tag">✓ Highlight result</span>
+                    </div>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-card">
+                    <div class="feature-icon">👁️</div>
+                    <h3>Xem Chi Tiết</h3>
+                    <p>Xem toàn bộ thông tin chi tiết của sinh viên trong giao diện read-only, chỉ dành cho Admin</p>
+                    <div class="feature-details">
+                        <span class="detail-tag">✓ Full info display</span>
+                        <span class="detail-tag">✓ Read-only mode</span>
+                        <span class="detail-tag">✓ Admin only</span>
+                    </div>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h3>Phân Quyền</h3>
+                    <p>Hệ thống phân quyền rõ ràng: Admin có toàn quyền, User chỉ xem danh sách</p>
+                    <div class="feature-details">
+                        <span class="detail-tag">✓ Role-based access</span>
+                        <span class="detail-tag">✓ Secure login</span>
+                        <span class="detail-tag">✓ Permission control</span>
+                    </div>
+                </div>
+
+                <!-- Feature 7 -->
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3>Data Validation</h3>
+                    <p>Kiểm tra dữ liệu đầu vào nghiêm ngặt: MSSV format, SĐT 10 số, CCCD 12 số, GPA 0-4, ĐRL 0-100</p>
+                    <div class="feature-details">
+                        <span class="detail-tag">✓ Format checking</span>
+                        <span class="detail-tag">✓ Range validation</span>
+                        <span class="detail-tag">✓ Error messages</span>
+                    </div>
+                </div>
+
+                <!-- Feature 8 -->
+                <div class="feature-card">
+                    <div class="feature-icon">📧</div>
+                    <h3>Email Integration</h3>
+                    <p>Tích hợp JavaMail để gửi email thông báo, hỗ trợ giao tiếp với sinh viên</p>
+                    <div class="feature-details">
+                        <span class="detail-tag">✓ Auto email</span>
+                        <span class="detail-tag">✓ JavaMail API</span>
+                        <span class="detail-tag">✓ Notifications</span>
+                    </div>
+                </div>
+
+                <!-- Feature 9 -->
+                <div class="feature-card featured">
+                    <div class="feature-badge">⭐ Premium</div>
+                    <div class="feature-icon">📄</div>
+                    <h3>Export to Excel</h3>
+                    <p>Xuất danh sách sinh viên ra file Excel với Apache POI, hỗ trợ báo cáo và lưu trữ</p>
+                    <div class="feature-details">
+                        <span class="detail-tag">✓ Apache POI</span>
+                        <span class="detail-tag">✓ .xlsx format</span>
+                        <span class="detail-tag">✓ Custom formatting</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="section tech-section" id="tech">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">🛠️ Công Nghệ</span>
+                <h2 class="section-title">Tech Stack</h2>
+                <p class="section-subtitle">
+                    Công nghệ và framework được sử dụng trong dự án
+                </p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-category">
+                    <h3 class="tech-category-title">
+                        <span class="tech-icon">☕</span>
+                        Core Technologies
+                    </h3>
+                    <div class="tech-items">
+                        <div class="tech-item">
+                            <div class="tech-item-icon">☕</div>
+                            <div class="tech-item-info">
+                                <h4>Java 17</h4>
+                                <p>Latest LTS version với modern features</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-item-icon">🎨</div>
+                            <div class="tech-item-info">
+                                <h4>JavaFX 17.0.12</h4>
+                                <p>Rich desktop UI framework với FXML</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-item-icon">🔧</div>
+                            <div class="tech-item-info">
+                                <h4>Maven</h4>
+                                <p>Build automation và dependency management</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tech-category">
+                    <h3 class="tech-category-title">
+                        <span class="tech-icon">🗄️</span>
+                        Database & Storage
+                    </h3>
+                    <div class="tech-items">
+                        <div class="tech-item">
+                            <div class="tech-item-icon">🐬</div>
+                            <div class="tech-item-info">
+                                <h4>MySQL</h4>
+                                <p>Relational database cho student data</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-item-icon">🔌</div>
+                            <div class="tech-item-info">
+                                <h4>MySQL Connector/J 8.4.0</h4>
+                                <p>JDBC driver kết nối Java-MySQL</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tech-category">
+                    <h3 class="tech-category-title">
+                        <span class="tech-icon">📚</span>
+                        Libraries & APIs
+                    </h3>
+                    <div class="tech-items">
+                        <div class="tech-item">
+                            <div class="tech-item-icon">📊</div>
+                            <div class="tech-item-info">
+                                <h4>Apache POI 5.2.5</h4>
+                                <p>Excel file generation (poi, poi-ooxml, poi-ooxml-full)</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-item-icon">📧</div>
+                            <div class="tech-item-info">
+                                <h4>JavaMail 1.6.2</h4>
+                                <p>Email sending capabilities</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tech-category">
+                    <h3 class="tech-category-title">
+                        <span class="tech-icon">🏗️</span>
+                        Architecture & Patterns
+                    </h3>
+                    <div class="tech-items">
+                        <div class="tech-item">
+                            <div class="tech-item-icon">🎯</div>
+                            <div class="tech-item-info">
+                                <h4>MVC Pattern</h4>
+                                <p>Model-View-Controller architecture</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-item-icon">📝</div>
+                            <div class="tech-item-info">
+                                <h4>FXML</h4>
+                                <p>XML-based UI definition</p>
+                            </div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-item-icon">🔐</div>
+                            <div class="tech-item-info">
+                                <h4>Role-Based Access</h4>
+                                <p>Admin/User permission system</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Database Schema Section -->
+    <section class="section schema-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">🗃️ Database</span>
+                <h2 class="section-title">Cấu Trúc Dữ Liệu</h2>
+                <p class="section-subtitle">
+                    Schema chi tiết của hệ thống quản lý sinh viên
+                </p>
+            </div>
+            <div class="schema-container">
+                <div class="schema-card">
+                    <h3>📋 Student Table</h3>
+                    <div class="schema-fields">
+                        <div class="field-item primary">
+                            <span class="field-name">MSSV</span>
+                            <span class="field-type">VARCHAR(20) PRIMARY KEY</span>
+                        </div>
+                        <div class="field-item">
+                            <span class="field-name">Họ Tên</span>
+                            <span class="field-type">VARCHAR(100)</span>
+                        </div>
+                        <div class="field-item">
+                            <span class="field-name">Khóa</span>
+                            <span class="field-type">VARCHAR(4)</span>
+                        </div>
+                        <div class="field-item">
+                            <span class="field-name">Ngành Học</span>
+                            <span class="field-type">VARCHAR(100)</span>
+                        </div>
+                        <div class="field-item">
+                            <span class="field-name">Email</span>
+                            <span class="field-type">VARCHAR(100)</span>
+                        </div>
+                        <div class="field-item">
+                            <span class="field-name">SĐT</span>
+                            <span class="field-type">VARCHAR(10)</span>
+                        </div>
+                        <div class="field-item">
+                            <span class="field-name">CCCD</span>
+                            <span class="field-type">VARCHAR(12)</span>
+                        </div>
+                        <div class="field-item">
+                            <span class="field-name">GPA</span>
+                            <span class="field-type">DECIMAL(3,2)</span>
+                        </div>
+                        <div class="field-item">
+                            <span class="field-name">Số Kỳ Học</span>
+                            <span class="field-type">INT</span>
+                        </div>
+                        <div class="field-item">
+                            <span class="field-name">ĐRL</span>
+                            <span class="field-type">INT</span>
+                        </div>
+                        <div class="field-item">
+                            <span class="field-name">Nơi Sinh</span>
+                            <span class="field-type">VARCHAR(100)</span>
+                        </div>
+                        <div class="field-item">
+                            <span class="field-name">Ngày Sinh</span>
+                            <span class="field-type">DATE</span>
+                        </div>
+                        <div class="field-item">
+                            <span class="field-name">Dân Tộc</span>
+                            <span class="field-type">VARCHAR(50)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="schema-stats">
+                    <div class="stat-box">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-value">13</div>
+                        <div class="stat-label">Trường Dữ Liệu</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-icon">🔑</div>
+                        <div class="stat-value">MSSV</div>
+                        <div class="stat-label">Primary Key</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">Validated</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="section demo-section" id="demo">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">🎬 Demo</span>
+                <h2 class="section-title">Giao Diện Ứng Dụng</h2>
+                <p class="section-subtitle">
+                    Screenshots và mô tả các màn hình chính
+                </p>
+            </div>
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <div class="demo-placeholder">
+                        <div class="placeholder-icon">🔐</div>
+                        <p>Login Screen</p>
+                    </div>
+                    <h3>Màn Hình Đăng Nhập</h3>
+                    <p>Giao diện đăng nhập với phân quyền Admin/User, xác thực an toàn</p>
+                </div>
+                <div class="demo-card">
+                    <div class="demo-placeholder">
+                        <div class="placeholder-icon">📋</div>
+                        <p>Student List</p>
+                    </div>
+                    <h3>Danh Sách Sinh Viên</h3>
+                    <p>TableView hiển thị MSSV, Họ tên, Khóa, Ngành học với các nút chức năng</p>
+                </div>
+                <div class="demo-card">
+                    <div class="demo-placeholder">
+                        <div class="placeholder-icon">➕</div>
+                        <p>Add Student</p>
+                    </div>
+                    <h3>Thêm Sinh Viên</h3>
+                    <p>Form nhập liệu đầy đủ với validation và auto-generate email</p>
+                </div>
+                <div class="demo-card">
+                    <div class="demo-placeholder">
+                        <div class="placeholder-icon">✏️</div>
+                        <p>Edit Student</p>
+                    </div>
+                    <h3>Sửa Thông Tin</h3>
+                    <p>Cập nhật thông tin với pre-filled data và locked primary key</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section team-section" id="team">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">👥 Nhóm Thực Hiện</span>
+                <h2 class="section-title">Đội Ngũ Phát Triển</h2>
+                <p class="section-subtitle">
+                    Sinh viên UEH - Khoa Công Nghệ Thông Tin
+                </p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">👨‍💻</div>
+                    <h3>Thành Viên 1</h3>
+                    <p class="team-role">Team Leader & Backend Developer</p>
+                    <p class="team-mssv">MSSV: UEH20XXXXX</p>
+                    <div class="team-tasks">
+                        <span class="task-tag">Database Design</span>
+                        <span class="task-tag">CRUD Operations</span>
+                        <span class="task-tag">Validation Logic</span>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">👩‍💻</div>
+                    <h3>Thành Viên 2</h3>
+                    <p class="team-role">Frontend Developer</p>
+                    <p class="team-mssv">MSSV: UEH20XXXXX</p>
+                    <div class="team-tasks">
+                        <span class="task-tag">JavaFX UI</span>
+                        <span class="task-tag">FXML Design</span>
+                        <span class="task-tag">User Experience</span>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">👨‍💻</div>
+                    <h3>Thành Viên 3</h3>
+                    <p class="team-role">Integration Specialist</p>
+                    <p class="team-mssv">MSSV: UEH20XXXXX</p>
+                    <div class="team-tasks">
+                        <span class="task-tag">Apache POI</span>
+                        <span class="task-tag">Email Service</span>
+                        <span class="task-tag">Testing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>UEH Student Manager</h3>
+                    <p>Hệ thống quản lý sinh viên hiện đại</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">GitHub</a>
+                        <a href="#" class="social-link">Documentation</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Dự Án</h4>
+                    <ul class="footer-links">
+                        <li><a href="#overview">Tổng Quan</a></li>
+                        <li><a href="#features">Tính Năng</a></li>
+                        <li><a href="#tech">Công Nghệ</a></li>
+                        <li><a href="#demo">Demo</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Tech Stack</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Java 17</a></li>
+                        <li><a href="#">JavaFX 17</a></li>
+                        <li><a href="#">MySQL</a></li>
+                        <li><a href="#">Apache POI</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Thông Tin</h4>
+                    <div class="footer-stats">
+                        <div class="footer-stat">
+                            <div class="stat-number">2026</div>
+                            <div class="stat-label">Year</div>
+                        </div>
+                        <div class="footer-stat">
+                            <div class="stat-number">UEH</div>
+                            <div class="stat-label">University</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 UEH Student Management System. Made with ❤️ by UEH Students.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
