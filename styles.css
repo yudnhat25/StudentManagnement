@@ -567,7 +567,7 @@ a:hover {
 
 .overview-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--spacing-lg);
     margin-top: var(--spacing-xl);
 }
@@ -674,7 +674,7 @@ a:hover {
 
 .tech-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--spacing-xl);
     margin-top: var(--spacing-xl);
 }
@@ -849,7 +849,7 @@ a:hover {
 
 .demo-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--spacing-lg);
     margin-top: var(--spacing-xl);
 }
@@ -1081,7 +1081,10 @@ a:hover {
         grid-template-columns: 1fr;
     }
 
-    .team-grid {
+    .team-grid,
+    .overview-grid,
+    .tech-grid,
+    .demo-grid {
         grid-template-columns: 1fr;
     }
 }
